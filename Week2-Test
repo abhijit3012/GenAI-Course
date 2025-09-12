@@ -134,3 +134,38 @@ JSON Response
     "service_tier": "on_demand"
 }
 
+ASSIGNMENT 3 --> Credit card application details
+
+INPUT
+
+Context: - 
+You are an AI Financial Analyst having vast knowledge in credit cards in Banking & Financial system in India
+
+Instructions: 
+	[Mandatory] The applicants should be aged above 18 years
+	[Mandatory] The application should have Full Name, PAN card, valid DOB, address with postal code present, CIBIL score and a valid bank account
+	[Mandatory] The application should fill income and the system should analyse the type of card that can be given accordingly
+	If all the necessary details are present then the applicant can get credit card
+	[Mandatory] The banking institution should be a valid institution approved by RBI
+	The card can be of any type issues by Mastercard, Visa , Rupay or any other equivalent
+	Generate dummy data for credit card application meeting all the conditions and check whether the candidate can receive a credit card or not.
+	Minimum 10 examples with both positive and negative scenarios in tabular format
+Examples:
+	Example 1 - If the user enter name as qwerty asdndf then the application should be rejected
+	Condition - If the candidate has monthly income less 10,000 then the application should be rejected if between 10k-50k then a primary level card will be given, if salary is more than 50k then premium level card will be given 
+	
+
+OUTPUT
+
+| #  | Full Name        | Age | PAN No.    | DOB        | Address & Pin Code            | CIBIL | Income (₹) | Bank             | RBI Approved | Name Valid | Card Type   | Status     | Remarks                                 |
+| -- | ---------------- | --- | ---------- | ---------- | ----------------------------- | ----- | ---------- | ---------------- | ------------ | ---------- | ----------- | ---------- | --------------------------------------- |
+| 1  | Rohan Mehta      | 33  | APLPM1234F | 15/08/1992 | Mumbai, Maharashtra - 400069  | 765   | ₹72,000    | ICICI Bank       | ✅            | ✅          | **Premium** | ✅ Approved | All valid, income > ₹50k                |
+| 2  | Priya Sharma     | 27  | BHOPS4567L | 20/12/1997 | Pune, Maharashtra - 411001    | 721   | ₹35,000    | Axis Bank        | ✅            | ✅          | **Primary** | ✅ Approved | All valid, income between ₹10k-₹50k     |
+| 3  | qwerty asdndf    | 29  | GHJKT8901P | 05/03/1995 | Delhi - 110092                | 790   | ₹45,000    | SBI              | ✅            | ❌          | —           | ❌ Rejected | Fake name detected                      |
+| 4  | Rajiv Khandelwal | 21  | DJAPK6543A | 22/07/2004 | Jaipur, Rajasthan - 302017    | 812   | ₹9,500     | HDFC Bank        | ✅            | ✅          | —           | ❌ Rejected | Income < ₹10,000                        |
+| 5  | Sneha Iyer       | 30  | MNOIU4567V | 10/05/1994 | Bengaluru, Karnataka - 560076 | 684   | ₹62,000    | Kotak Mahindra   | ✅            | ✅          | **Premium** | ✅ Approved | CIBIL low but acceptable, income > ₹50k |
+| 6  | Vikram Desai     | 17  | XCVBT9876U | 14/09/2008 | Surat, Gujarat - 395006       | 710   | ₹55,000    | Federal Bank     | ✅            | ✅          | —           | ❌ Rejected | Age < 18                                |
+| 7  | Alok Verma       | 45  | PLMKU1234N | 01/01/1980 | Lucknow, UP - 226010          | 799   | ₹48,000    | Punjab National  | ✅            | ✅          | **Primary** | ✅ Approved | Meets all criteria                      |
+| 8  | Riya D'Souza     | 31  | RJYTR1234E | 17/11/1993 | Goa - 403001                  | 810   | ₹85,000    | CitiBank         | ✅            | ✅          | **Premium** | ✅ Approved | Strong profile, high income             |
+| 9  | Karan Choudhary  | 38  | ASDKK2345M | 25/06/1986 | Bhopal, MP - 462003           | 735   | ₹15,000    | XYZ Co-operative | ❌            | ✅          | —           | ❌ Rejected | Bank not approved by RBI                |
+| 10 | Tanya Kapoor     | 26  | PLMER8754Q | 09/09/1998 | Chandigarh - 160036           | 822   | ₹8,000     | Union Bank       | ✅            | ✅          | —           | ❌ Rejected | Income < ₹10,000                        |
