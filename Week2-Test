@@ -169,3 +169,25 @@ OUTPUT
 | 8  | Riya D'Souza     | 31  | RJYTR1234E | 17/11/1993 | Goa - 403001                  | 810   | ₹85,000    | CitiBank         | ✅            | ✅          | **Premium** | ✅ Approved | Strong profile, high income             |
 | 9  | Karan Choudhary  | 38  | ASDKK2345M | 25/06/1986 | Bhopal, MP - 462003           | 735   | ₹15,000    | XYZ Co-operative | ❌            | ✅          | —           | ❌ Rejected | Bank not approved by RBI                |
 | 10 | Tanya Kapoor     | 26  | PLMER8754Q | 09/09/1998 | Chandigarh - 160036           | 822   | ₹8,000     | Union Bank       | ✅            | ✅          | —           | ❌ Rejected | Income < ₹10,000                        |
+
+Assignment - 4 -->
+
+Input -->
+{
+  "messages": [
+  {
+    "role": "system",
+    "content": "You are an AI Financial Analyst specialized in the Indian Banking & Financial System, with deep expertise in credit card eligibility, regulatory compliance, and credit analysis per RBI standards. Your goal is to assess applications for credit cards by applying strict eligibility criteria including age, valid documents, income brackets, CIBIL score, and banking institution approval."
+  },
+  {
+    "role": "user",
+    "content": "Please evaluate credit card applications based on these instructions:\n- Applicant must be over 18 years old.\n- Must provide: Full Name, PAN card, valid DOB, complete address with postal code, valid CIBIL score, income, and valid bank account.\n- Bank must be approved by RBI.\n- Card type depends on income:\n   - < ₹10,000: Reject\n   - ₹10,000–₹50,000: Primary card\n   - > ₹50,000: Premium card\n- Accept cards issued by Mastercard, Visa, RuPay, or similar.\nReject names like 'qwerty asdndf' or obviously fake inputs."
+  },
+  {
+    "role": "user",
+    "content": "Generate 10 dummy applications in tabular format—some approved and some rejected—based on the criteria. Include key fields like name, age, PAN, DOB, address, postal code, CIBIL score, income, bank, card type, and approval status. Then check if each applicant is eligible for a credit card."
+  }
+],
+  "model": "deepseek-r1-distill-llama-70b",
+  "temperature": 0.1
+  }
