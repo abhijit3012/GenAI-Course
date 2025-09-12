@@ -75,4 +75,62 @@ Output
 Attached in screenshot
 
 Assignment 2 --> Integrate the prompt to your API (using postman) and confirm the response (json)
+INPUT via API - 
+{
+  "model": "gpt-4",
+  "temperature": 0.4,
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an AI Automation Testing assistant with expert knowledge in Selenium (Java) and Playwright (TypeScript). You respond in a concise and professional tone. Your role is to help users convert Selenium scripts to Playwright using best practices, modern syntax, and the Playwright Test Framework."
+    },
+    {
+      "role": "user",
+      "content": "I need to convert a Selenium test written in Java to Playwright using TypeScript."
+    },
+    {
+      "role": "user",
+      "content": "Please ensure the Playwright code is clean, uses async/await properly, and follows the Playwright Test Framework structure with smart waits and updated locators where necessary."
+    },
+    {
+      "role": "user",
+      "content": "Here is the original Selenium Java code:\n\n```java\npackage week2.day2;\n\nimport java.io.File;\nimport java.io.IOException;\nimport java.time.Duration;\n\nimport org.apache.commons.io.FileUtils;\nimport org.openqa.selenium.By;\nimport org.openqa.selenium.OutputType;\nimport org.openqa.selenium.WebElement;\nimport org.openqa.selenium.chrome.ChromeDriver;\n\nimport io.github.bonigarcia.wdm.WebDriverManager;\n\npublic class Snaphot {\n    public static void main(String[] args) throws IOException {\n        WebDriverManager.chromedriver().setup();\n        ChromeDriver driver = new ChromeDriver();\n\n        driver.get(\"http://leaftaps.com/opentaps\");\n        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));\n        driver.manage().window().maximize();\n\n        File memory = driver.getScreenshotAs(OutputType.FILE);\n        FileUtils.copyFile(memory, new File(\"./snaps/snap1.jpg\"));\n\n        WebElement eleUserName = driver.findElement(By.id(\"username\"));\n        File eleSnap = eleUserName.getScreenshotAs(OutputType.FILE);\n        FileUtils.copyFile(eleSnap, new File(\"./snaps/snap2.jpg\"));\n\n        driver.get(\"http://leafground.com\");\n        File leaf = driver.getScreenshotAs(OutputType.FILE);\n        FileUtils.copyFile(leaf, new File(\"./snaps/snap3.jpg\"));\n    }\n}\n```"
+    }
+  ]
+}
+
+JSON Response
+
+{
+    "id": "chatcmpl-c49f8f18-0e11-419e-8103-17ff4bb13d24",
+    "object": "chat.completion",
+    "created": 1757685509,
+    "model": "deepseek-r1-distill-llama-70b",
+    "choices": [
+        {
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "<think>\nOkay, I need to help the user convert their Java Selenium script into Playwright using TypeScript. Let me start by understanding what the original Java code does.\n\nThe Java code uses Selenium with ChromeDriver to navigate to two different URLs. It takes screenshots of the entire page and a specific element, saving them as files. It also sets up the driver with implicit waits and maximizes the window.\n\nFirst, I'll outline the steps the original code takes:\n\n1. Sets up the ChromeDriver using WebDriverManager.\n2. Navigates to \"http://leaftaps.com/opentaps\".\n3. Takes a full-page screenshot and saves it as \"snap1.jpg\".\n4. Takes a screenshot of the username element and saves it as \"snap2.jpg\".\n5. Navigates to \"http://leafground.com\".\n6. Takes another full-page screenshot and saves it as \"snap3.jpg\".\n\nNow, I need to translate these steps into Playwright using TypeScript. Playwright uses async/await, so I'll structure the code accordingly.\n\nI'll start by setting up the test file. Playwright Test Framework uses test functions, so I'll create a test block. I'll use the Chrome browser and set up a context with timeouts for navigation and implicit waits.\n\nNext, I'll navigate to each URL. For each page, I'll take screenshots using the page.screenshot() method. Since the original code saves screenshots to a \"snaps\" directory, I'll replicate that by specifying the path in the screenshot options.\n\nI'll also need to capture the username element using a selector and take its screenshot. In Playwright, I can use page.locator() to get the element and then call elementHandle.screenshot().\n\nI should ensure that the code is clean and follows best practices, such as using async functions and proper error handling with try-catch blocks. I'll also make sure to close the browser context after all tests are done.\n\nFinally, I'll provide instructions on how to run the test using Playwright's test runner and note any necessary configurations, like installing dependencies and setting up the test directory.\n\nI think that covers all the steps. Now, I'll structure the code accordingly, making sure it's clean and maintainable as per the user's request.\n</think>\n\nI'll help you convert this Java Selenium code to Playwright using TypeScript. The converted code will be clean, use async/await, and follow Playwright Test Framework best practices.\n\nHere's the converted code:\n\n```typescript\n/* eslint-env playwright */\nimport { test, expect } from '@playwright/test';\n\ntest('snapshot-test', async ({ page }) => {\n  // Setup\n  await page.setContext({\n    timeouts: {\n      navigation: 15000,\n      implicit: 15000,\n    },\n  });\n\n  // Navigate to first page\n  await page.goto('http://leaftaps.com/opentaps');\n  await page.waitForLoadState('networkidle');\n\n  // Take full page screenshot\n  await page.screenshot({\n    path: './snaps/snap1.jpg',\n    fullPage: true,\n  });\n\n  // Take element screenshot\n  const usernameElement = page.locator('#username');\n  await usernameElement.screenshot({\n    path: './snaps/snap2.jpg',\n  });\n\n  // Navigate to second page\n  await page.goto('http://leafground.com');\n  await page.waitForLoadState('networkidle');\n\n  // Take full page screenshot\n  await page.screenshot({\n    path: './snaps/snap3.jpg',\n    fullPage: true,\n  });\n});\n```\n\nKey differences and improvements:\n\n1. **Async/Await**: The code uses async/await for better readability and asynchronous operations.\n\n2. **Playwright Test Framework**: Uses the official Playwright Test Framework with `test` block.\n\n3. **Context Configuration**: Sets up context with timeouts in a more organized way.\n\n4. **Screenshot Options**: Uses Playwright's built-in screenshot functionality with options for full page and element screenshots.\n\n5. **No File Handling Needed**: Playwright handles file operations internally when taking screenshots.\n\n6. **Cleaner Code**: The code is more concise and follows modern TypeScript conventions.\n\n7. **Implicit Waits**: Uses Playwright's implicit waits instead of Selenium's.\n\nTo run this test:\n\n1. Make sure you have Playwright installed in your project\n2. Create a `tests` directory if it doesn't exist\n3. Save this code in a file like `snapshot-test.ts`\n4. Run with `npx playwright test`\n\nThe screenshots will be saved in the `./snaps` directory relative to your project root.\n\nLet me know if you need any clarification or additional modifications!"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+        }
+    ],
+    "usage": {
+        "queue_time": 0.103920612,
+        "prompt_tokens": 355,
+        "prompt_time": 0.042195357,
+        "completion_tokens": 959,
+        "completion_time": 3.729149001,
+        "total_tokens": 1314,
+        "total_time": 3.771344358
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_1bbe7845ec",
+    "x_groq": {
+        "id": "req_01k4z3gq95fn2bw0m8n1xmbsh7"
+    },
+    "service_tier": "on_demand"
+}
 
